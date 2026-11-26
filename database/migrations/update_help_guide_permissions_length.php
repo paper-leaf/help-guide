@@ -9,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('help_guide_pages', function (Blueprint $table) {
-            $table->text('required_permissions')->change();
+            $table->text('required_permissions')->nullable()->change();
         });
     }
 
     public function down(): void
     {
         Schema::table('help_guide_pages', function (Blueprint $table) {
-            $table->string('required_permissions')->change();
+            $table->string('required_permissions')->nullable()->change();
         });
     }
 };
